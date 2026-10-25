@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { Navigate } from "react-router-dom";
-import { useIsAuthenticated } from "@azure/msal-react";
+import { useIsAuthenticated, useMsal } from "@azure/msal-react";
+import { InteractionStatus } from "@azure/msal-browser";
 import type { Rol } from "./useRoles";
-import { useRoles } from "./useRoles";
+import { useRolesState } from "./useRoles";
 
 interface Props {
   children: ReactNode;
@@ -10,20 +11,33 @@ interface Props {
   rolesPermitidos?: Rol[];
 }
 
-/**
- * Reemplaza al MsalGuard de Angular a nivel de ruta, y agrega además la
- * autorización por rol que en Angular normalmente se hace con un guard
- * propio adicional (RoleGuard).
- */
+function Cargando() {
+  return (
+    <div className="loading-state" role="status">
+      <span className="state-icon" aria-hidden="true">
+        ↻
+      </span>
+      <p>Verificando tu sesión...</p>
+    </div>
+  );
+}
+
 export function RequireAuth({ children, rolesPermitidos }: Props) {
   const isAuthenticated = useIsAuthenticated();
-  const rolesDelUsuario = useRoles();
+  const { inProgress } = useMsal();
+  const { roles, cargando } = useRolesState();
+
+  // Mientras MSAL procesa un login, isAuthenticated puede ser false un instante.
+  if (inProgress !== InteractionStatus.None) return <Cargando />;
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
 
-  if (rolesPermitidos && !rolesPermitidos.some((r) => rolesDelUsuario.includes(r))) {
+  // Espera a tener los roles antes de decidir; si no, redirige a /sin-permiso antes de tiempo.
+  if (cargando) return <Cargando />;
+
+  if (rolesPermitidos && !rolesPermitidos.some((r) => roles.includes(r))) {
     return <Navigate to="/sin-permiso" replace />;
   }
 

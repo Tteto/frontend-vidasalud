@@ -5,6 +5,7 @@ import { MsalProvider } from "@azure/msal-react";
 import App from "./App";
 import { msalConfig } from "./auth/authConfig";
 import { registerApiInterceptor } from "./auth/apiClient";
+import { RolesProvider } from "./auth/RolesProvider";
 import "./index.css";
 import "./App.css";
 
@@ -30,14 +31,26 @@ registerApiInterceptor(msalInstance);
 async function bootstrap() {
   await msalInstance.initialize();
   // Procesa la respuesta si venimos de un redirect de login.
-  await msalInstance.handleRedirectPromise();
+  const result = await msalInstance.handleRedirectPromise();
+
+  if (result?.account) {
+    msalInstance.setActiveAccount(result.account);
+  } else if (
+    !msalInstance.getActiveAccount() &&
+    msalInstance.getAllAccounts().length > 0
+  ) {
+    // Recarga de página con la sesión ya iniciada: usa la cuenta en caché.
+    msalInstance.setActiveAccount(msalInstance.getAllAccounts()[0]);
+  }
 
   ReactDOM.createRoot(document.getElementById("root")!).render(
     <React.StrictMode>
       <MsalProvider instance={msalInstance}>
-        <App />
+        <RolesProvider>
+          <App />
+        </RolesProvider>
       </MsalProvider>
-    </React.StrictMode>
+    </React.StrictMode>,
   );
 }
 

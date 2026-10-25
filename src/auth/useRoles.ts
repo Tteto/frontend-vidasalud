@@ -1,21 +1,24 @@
-import { useMsal } from "@azure/msal-react";
+import { createContext, useContext } from "react";
 
 export type Rol = "Admin" | "Recepcionista" | "Paciente" | "Auditor";
 
-/**
- * Los roles NO vienen del access token que consume la API, sino del
- * idTokenClaims de la cuenta activa (claim "roles", tal como se
- * definieron en Azure AD -> App roles de vidasalud-api).
- * Esto es lo que pide el indicador de la rúbrica: "leer roles y scopes
- * desde los claims del token".
- */
-export function useRoles(): Rol[] {
-  const { accounts } = useMsal();
-  const account = accounts[0];
-  if (!account?.idTokenClaims) return [];
+export interface RolesState {
+  roles: Rol[];
+  cargando: boolean;
+}
 
-  const claims = account.idTokenClaims as { roles?: string[] };
-  return (claims.roles ?? []) as Rol[];
+export const RolesContext = createContext<RolesState>({
+  roles: [],
+  cargando: true,
+});
+
+/** Roles del usuario actual, leídos por RolesProvider desde los tokens. */
+export function useRoles(): Rol[] {
+  return useContext(RolesContext).roles;
+}
+
+export function useRolesState(): RolesState {
+  return useContext(RolesContext);
 }
 
 export function useHasRole(rol: Rol): boolean {
