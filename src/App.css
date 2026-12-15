@@ -67,4 +67,7 @@
 	.site-header.menu-open .main-nav { display: flex; }
 	.site-header .main-nav a { border-bottom: 1px solid var(--line); padding: 14px 0; }
 	.site-header .main-nav a:last-child { border-bottom: 0; }
-}
+}.box-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin-top: 18px; }.box-card { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--mint-deep); display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; }.box-card.ocupado { border-left-color: var(--coral); }.box-card strong { color: var(--ink); font: 500 20px Fraunces, serif; }.box-card small { color: var(--muted); font-size: 11px; }
+
+.entry-form { flex-wrap: wrap; justify-content: flex-start; }
+.form-error { color: var(--danger); font-size: 12px; margin: 0; width: 100%; }

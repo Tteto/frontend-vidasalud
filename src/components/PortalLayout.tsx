@@ -19,8 +19,9 @@ export default function PortalLayout({ children }: { children: ReactNode }) {
         <nav className="portal-nav" aria-label="Navegación del portal">
           <NavLink className={location.pathname === "/dashboard" ? "active" : ""} to="/dashboard">Resumen</NavLink>
           <NavLink to="/appointments">Atenciones</NavLink>
-          {roles.includes("Admin") && <NavLink to="/catalog">Catálogo</NavLink>}
+          {(roles.includes("Admin") || roles.includes("Recepcionista")) && <NavLink to="/catalog">Catálogo</NavLink>}
           {roles.includes("Admin") && <NavLink to="/reports">Reportería</NavLink>}
+          {(roles.includes("Admin") || roles.includes("Auditor")) && <NavLink to="/audit">Auditoría</NavLink>}
         </nav>
         <div className="portal-account"><span className="account-avatar">{(account?.name ?? account?.username ?? "U").charAt(0).toUpperCase()}</span><span className="account-name">{account?.name ?? account?.username ?? "Usuario"}</span><button className="icon-button" onClick={handleLogout} aria-label="Cerrar sesión" title="Cerrar sesión">↗</button></div>
       </header>

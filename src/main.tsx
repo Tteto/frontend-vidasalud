@@ -11,9 +11,6 @@ import "./App.css";
 
 const msalInstance = new PublicClientApplication(msalConfig);
 
-// Al terminar login (popup o redirect), fija la cuenta como activa.
-// Sin esto, acquireTokenSilent puede no saber para qué cuenta operar
-// cuando el usuario tiene más de una cuenta en el navegador.
 msalInstance.addEventCallback((event) => {
   if (
     (event.eventType === EventType.LOGIN_SUCCESS ||
@@ -30,7 +27,6 @@ registerApiInterceptor(msalInstance);
 
 async function bootstrap() {
   await msalInstance.initialize();
-  // Procesa la respuesta si venimos de un redirect de login.
   const result = await msalInstance.handleRedirectPromise();
 
   if (result?.account) {
@@ -39,7 +35,6 @@ async function bootstrap() {
     !msalInstance.getActiveAccount() &&
     msalInstance.getAllAccounts().length > 0
   ) {
-    // Recarga de página con la sesión ya iniciada: usa la cuenta en caché.
     msalInstance.setActiveAccount(msalInstance.getAllAccounts()[0]);
   }
 

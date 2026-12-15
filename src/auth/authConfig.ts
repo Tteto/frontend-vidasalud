@@ -1,7 +1,6 @@
 import type { Configuration } from "@azure/msal-browser";
 import { LogLevel } from "@azure/msal-browser";
 
-// Valores inyectados directamente
 const TENANT_ID = "07588112-a256-4afe-b697-a9414f801db5";
 const SPA_CLIENT_ID = "71795ba5-6202-4cc7-a6f5-ed9cbeafb078";
 const API_CLIENT_ID = "2989b1bf-8007-43cc-b593-cc933a51b313";

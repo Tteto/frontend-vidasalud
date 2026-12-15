@@ -3,7 +3,9 @@ import type { IPublicClientApplication } from "@azure/msal-browser";
 import { InteractionRequiredAuthError } from "@azure/msal-browser";
 import { API_SCOPES } from "./authConfig";
 
-const BFF_BASE_URL = "http://localhost:8080";
+const BFF_BASE_URL = import.meta.env.PROD
+  ? window.location.origin
+  : "http://localhost:8080";
 
 export const api = axios.create({ baseURL: BFF_BASE_URL });
 
@@ -39,9 +41,11 @@ export function registerApiInterceptor(msalInstance: IPublicClientApplication) {
         console.warn("Token inválido o expirado según el BFF.");
       }
       if (error.response?.status === 403) {
-        console.warn("El usuario no tiene el rol requerido para este endpoint.");
+        console.warn(
+          "El usuario no tiene el rol requerido para este endpoint.",
+        );
       }
       return Promise.reject(error);
-    }
+    },
   );
 }

@@ -11,7 +11,6 @@ export default function Login() {
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // NUEVO: si ya hay sesión, no tiene sentido mostrar el login
   if (isAuthenticated) {
     return <Navigate to="/dashboard" replace />;
   }
@@ -27,7 +26,6 @@ export default function Login() {
     }
   };
 
-  // NUEVO: evita hacer clic mientras MSAL procesa otro login
   const ocupado = cargando || inProgress !== InteractionStatus.None;
 
   return (

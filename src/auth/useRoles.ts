@@ -12,7 +12,6 @@ export const RolesContext = createContext<RolesState>({
   cargando: true,
 });
 
-/** Roles del usuario actual, leídos por RolesProvider desde los tokens. */
 export function useRoles(): Rol[] {
   return useContext(RolesContext).roles;
 }

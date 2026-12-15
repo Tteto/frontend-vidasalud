@@ -7,7 +7,6 @@ import type { Rol, RolesState } from "./useRoles";
 
 const ROLES_VALIDOS: Rol[] = ["Admin", "Recepcionista", "Paciente", "Auditor"];
 
-/** Lee el payload de un JWT (sin verificar firma: solo se usa para la UI). */
 function decodificarJwt(token: string): Record<string, unknown> {
   try {
     const base64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
@@ -27,10 +26,6 @@ function extraerRoles(claims: unknown): string[] {
     : [];
 }
 
-/**
- * Los App Roles están definidos en "vidasalud-api", así que Azure los pone
- * en el ACCESS TOKEN de esa API, no en el ID token. Se leen de ambos.
- */
 export function RolesProvider({ children }: { children: ReactNode }) {
   const { instance, accounts } = useMsal();
   const accountId = (instance.getActiveAccount() ?? accounts[0])?.homeAccountId;

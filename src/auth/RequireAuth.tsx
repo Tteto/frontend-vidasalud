@@ -7,7 +7,6 @@ import { useRolesState } from "./useRoles";
 
 interface Props {
   children: ReactNode;
-  /** Si se omite, solo exige estar autenticado (cualquier rol). */
   rolesPermitidos?: Rol[];
 }
 
@@ -27,14 +26,12 @@ export function RequireAuth({ children, rolesPermitidos }: Props) {
   const { inProgress } = useMsal();
   const { roles, cargando } = useRolesState();
 
-  // Mientras MSAL procesa un login, isAuthenticated puede ser false un instante.
   if (inProgress !== InteractionStatus.None) return <Cargando />;
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
 
-  // Espera a tener los roles antes de decidir; si no, redirige a /sin-permiso antes de tiempo.
   if (cargando) return <Cargando />;
 
   if (rolesPermitidos && !rolesPermitidos.some((r) => roles.includes(r))) {

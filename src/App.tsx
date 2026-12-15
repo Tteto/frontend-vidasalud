@@ -10,6 +10,7 @@ import Dashboard from "./pages/Dashboard";
 import Appointments from "./pages/Appointments";
 import Catalog from "./pages/catalog";
 import Reports from "./pages/reports";
+import Audit from "./pages/audit";
 
 function SinPermiso() {
   return <div className="access-denied"><span className="status-icon">!</span><p className="eyebrow">Acceso restringido</p><h1>No tienes permisos para ver esta página.</h1><p>Si crees que esto es un error, contacta al administrador de tu organización.</p><a className="button button-primary" href="/dashboard">Volver al portal</a></div>;
@@ -42,7 +43,7 @@ export default function App() {
 
         <Route
           path="/catalog"
-          element={<RequireAuth rolesPermitidos={["Admin"]}><PortalLayout><Catalog /></PortalLayout></RequireAuth>}
+          element={<RequireAuth rolesPermitidos={["Admin", "Recepcionista"]}><PortalLayout><Catalog /></PortalLayout></RequireAuth>}
         />
 
         <Route
@@ -50,6 +51,11 @@ export default function App() {
           element={<RequireAuth rolesPermitidos={["Admin"]}><PortalLayout><Reports /></PortalLayout></RequireAuth>}
         />
         
+        <Route
+          path="/audit"
+          element={<RequireAuth rolesPermitidos={["Admin", "Auditor"]}><PortalLayout><Audit /></PortalLayout></RequireAuth>}
+        />
+
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
